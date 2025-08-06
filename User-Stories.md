@@ -1,8 +1,11 @@
 Server Management
 
 As a new user, i want to see all the available servers so that i can find a community to join.
+
 As a community leader, I want to create my own server so that i can provide a dedicated space for my group.
+
 As a server owner, i want to change my server's name so that i can update its branding or purpose.
+
 As a server owner, i want to delete my server so that i can permanently remove a community that is no longer active.
 
 

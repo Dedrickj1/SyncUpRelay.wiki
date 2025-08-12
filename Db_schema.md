@@ -1,36 +1,36 @@
-```mermaid
 erDiagram
     USER {
-        string id PK "User ID"
+        string id PK
         string name
-        string socketId
     }
-
     SERVER {
-        string id PK "Server ID"
-        string ownerId FK "Owner's User ID"
+        string id PK
         string name
+        string ownerId FK
     }
-
     CHANNEL {
-        string id PK "Channel ID"
-        string serverId FK "Server ID"
-        string ownerId FK "Owner's User ID"
+        string id PK
         string name
+        string serverId FK
+        string ownerId FK
     }
-
     MESSAGE {
-        string id PK "Message ID"
-        string channelId FK "Channel ID"
-        string userId FK "Sender's User ID"
-        string userName
+        string id PK
         string text
-        timestamp createdAt
-        object reactions
+        string channelId FK
+        string userId FK
+    }
+    REACTION {
+        string id PK
+        string emoji
+        string messageId FK
+        string userId FK
     }
 
     USER ||--o{ SERVER : "Owns"
     USER ||--o{ CHANNEL : "Owns"
     USER ||--o{ MESSAGE : "Sends"
+    USER ||--o{ REACTION : "Adds"
     SERVER ||--|{ CHANNEL : "Contains"
     CHANNEL ||--|{ MESSAGE : "Contains"
+    MESSAGE ||--|{ REACTION : "Has"

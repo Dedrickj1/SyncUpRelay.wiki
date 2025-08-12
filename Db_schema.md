@@ -1,4 +1,12 @@
 erDiagram
+    USER ||--o{ SERVER : "Owns"
+    USER ||--o{ CHANNEL : "Owns"
+    USER ||--o{ MESSAGE : "Sends"
+    USER ||--o{ REACTION : "Adds"
+    SERVER ||--|{ CHANNEL : "Contains"
+    CHANNEL ||--|{ MESSAGE : "Contains"
+    MESSAGE ||--|{ REACTION : "Has"
+
     USER {
         string id PK
         string name
@@ -26,11 +34,3 @@ erDiagram
         string messageId FK
         string userId FK
     }
-
-    USER ||--o{ SERVER : "Owns"
-    USER ||--o{ CHANNEL : "Owns"
-    USER ||--o{ MESSAGE : "Sends"
-    USER ||--o{ REACTION : "Adds"
-    SERVER ||--|{ CHANNEL : "Contains"
-    CHANNEL ||--|{ MESSAGE : "Contains"
-    MESSAGE ||--|{ REACTION : "Has"

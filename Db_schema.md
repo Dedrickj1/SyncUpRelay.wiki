@@ -1,3 +1,4 @@
+```mermaid
 erDiagram
     USER ||--o{ SERVER : "Owns"
     USER ||--o{ CHANNEL : "Owns"
